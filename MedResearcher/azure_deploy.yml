@@ -1,0 +1,28 @@
+# Azure ML Environment Configuration for MedResearcher-R1-32B
+$schema: https://azuremlschemas.azureedge.net/latest/environment.schema.json
+
+name: medresearcher-env
+description: Environment for running MedResearcher-R1-32B on Azure GPU
+image: mcr.microsoft.com/azureml/base-gpu:latest
+
+conda_file: conda_dependencies.yml
+
+# Enable Docker
+docker:
+  enabled: true
+  shared_volumes: true
+  shm_size: 2g
+
+# Environment variables
+environment_variables:
+  CUDA_VISIBLE_DEVICES: "0"
+  TRANSFORMERS_CACHE: "/tmp/transformers_cache"
+  HF_HOME: "/tmp/huggingface"
+  PYTORCH_CUDA_ALLOC_CONF: "max_split_size_mb:512"
+
+# Resource requirements
+resources:
+  cpu: 8
+  memory: 32GB
+  gpu: 1
+  gpu_type: "V100"  # or "A100", "A10G", "RTX4090" depending on your Azure instance
