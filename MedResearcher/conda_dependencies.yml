@@ -1,0 +1,39 @@
+name: medresearcher-env
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+  - pip
+  - cudatoolkit=11.8
+  - cudnn=8.6
+  
+  # Core ML libraries
+  - pytorch>=2.0.0
+  - pytorch-cuda=11.8
+  - numpy>=1.24.0
+  - pandas>=1.5.0
+  
+  # Pip dependencies
+  - pip:
+    - transformers>=4.35.0
+    - accelerate>=0.24.0
+    - bitsandbytes>=0.41.0
+    - datasets>=2.14.0
+    - sentencepiece>=0.1.99
+    - protobuf>=3.20.0
+    - safetensors>=0.4.0
+    - huggingface_hub>=0.17.0
+    
+    # Azure specific
+    - azure-identity>=1.12.0
+    - azure-storage-blob>=12.17.0
+    - azure-ml>=1.0.0
+    
+    # Monitoring
+    - wandb>=0.15.0
+    - tensorboard>=2.13.0
+    - psutil>=5.9.0
